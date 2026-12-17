@@ -1,0 +1,623 @@
+/* ==========================================================================
+   IEEE CS SUSL — CHRISTMAS SEASON THEME STYLES (Self-Contained CSS Module)
+   Safe to delete entire `components/christmas/` folder after reversing hooks.
+   ========================================================================== */
+
+/* ── Full-screen Snowfall Canvas ── */
+.snowCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 360;
+}
+
+/* ── Top Festive Fairy Lights Garland ── */
+.lightsBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 30px;
+  pointer-events: none;
+  z-index: 310;
+  overflow: hidden;
+}
+
+.lightsWire {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 28px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding: 0 12px;
+}
+
+.lightsCordSvg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 18px;
+  opacity: 0.45;
+}
+
+.bulbWrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: xmasSway 3.8s ease-in-out infinite alternate;
+}
+
+.bulbCap {
+  width: 6px;
+  height: 5px;
+  background: #23303d;
+  border-radius: 2px 2px 0 0;
+  margin-top: 3px;
+}
+
+.bulbGlass {
+  width: 9px;
+  height: 13px;
+  border-radius: 50% 50% 45% 45%;
+  animation: xmasTwinkle 2.2s ease-in-out infinite;
+}
+
+.bulbRed {
+  background: radial-gradient(circle at 35% 30%, #ffd2d2, #ef4444 60%, #991b1b);
+  box-shadow: 0 0 10px 2px rgba(239, 68, 68, 0.72);
+}
+
+.bulbGold {
+  background: radial-gradient(circle at 35% 30%, #fef9c3, #facc15 60%, #b45309);
+  box-shadow: 0 0 10px 2px rgba(250, 204, 21, 0.72);
+}
+
+.bulbGreen {
+  background: radial-gradient(circle at 35% 30%, #dcfce7, #22c55e 60%, #166534);
+  box-shadow: 0 0 10px 2px rgba(34, 197, 94, 0.7);
+}
+
+.bulbBlue {
+  background: radial-gradient(circle at 35% 30%, #e0f2fe, #38bdf8 60%, #0369a1);
+  box-shadow: 0 0 10px 2px rgba(56, 189, 248, 0.7);
+}
+
+@keyframes xmasTwinkle {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1.15);
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    filter: brightness(0.75);
+    transform: scale(0.92);
+  }
+}
+
+@keyframes xmasSway {
+  0% {
+    transform: rotate(-3deg);
+  }
+  100% {
+    transform: rotate(3deg);
+  }
+}
+
+/* ── Santa Red Hat Accents ── */
+.hatWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.hatLogo {
+  position: absolute;
+  top: -13px;
+  left: -10px;
+  width: 34px;
+  height: 30px;
+  transform: rotate(-22deg);
+  pointer-events: none;
+  z-index: 5;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.4));
+  animation: xmasHatBob 4s ease-in-out infinite;
+}
+
+.hatHeroAnchor {
+  position: relative;
+  display: inline-block;
+}
+
+.hatHero {
+  position: absolute;
+  top: -0.44em;
+  left: -0.34em;
+  width: 0.72em;
+  height: 0.64em;
+  transform: rotate(-20deg);
+  pointer-events: none;
+  z-index: 12;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+  animation: xmasHatBob 4.4s ease-in-out infinite;
+}
+
+.hatInline {
+  display: inline-block;
+  width: 24px;
+  height: 22px;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+@keyframes xmasHatBob {
+  0%, 100% {
+    transform: rotate(-20deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-16deg) translateY(-3px);
+  }
+}
+
+/* ── Santa Sleigh & Reindeer Sky Flyby ── */
+.santaFlybyWrap {
+  position: fixed;
+  top: 74px;
+  left: 0;
+  width: 100%;
+  height: 110px;
+  pointer-events: none;
+  z-index: 355;
+  overflow: hidden;
+}
+
+.santaSleigh {
+  position: absolute;
+  top: 10px;
+  left: -340px;
+  width: 280px;
+  height: 82px;
+  will-change: transform;
+  animation: xmasSleighGlide 13s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
+}
+
+@keyframes xmasSleighGlide {
+  0% {
+    transform: translate3d(0, 18px, 0) scale(0.88) rotate(-3deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  30% {
+    transform: translate3d(38vw, -8px, 0) scale(1) rotate(1deg);
+  }
+  65% {
+    transform: translate3d(78vw, 12px, 0) scale(0.96) rotate(-2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(calc(100vw + 420px), -14px, 0) scale(0.88) rotate(-4deg);
+    opacity: 0;
+  }
+}
+
+/* ── Floating Holiday Control Pill ── */
+.controlPill {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 380;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(6, 19, 29, 0.86);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pillBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 999px;
+  transition: background 0.2s ease, transform 0.2s ease;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pillBtn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+.pillDivider {
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.pillDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+.pillDotOff {
+  background: #94a3b8;
+  box-shadow: none;
+}
+
+/* ── Dedicated Christmas Feature Section (Home Page) ── */
+.xmasSection {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(82px, 9vw, 130px) 0 clamp(104px, 11vw, 150px);
+  background:
+    radial-gradient(60% 55% at 15% 20%, rgba(220, 38, 38, 0.18), transparent 65%),
+    radial-gradient(50% 50% at 85% 25%, rgba(22, 163, 74, 0.18), transparent 65%),
+    radial-gradient(60% 55% at 50% 90%, rgba(56, 189, 248, 0.14), transparent 70%),
+    linear-gradient(155deg, #04101a 0%, #071f33 52%, #0a2d44 100%);
+  color: #fff;
+}
+
+.starsLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 18%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1.5px 1.5px at 22% 42%, rgba(255, 232, 163, 0.8), transparent),
+    radial-gradient(2px 2px at 36% 14%, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1.5px 1.5px at 51% 28%, rgba(186, 230, 253, 0.8), transparent),
+    radial-gradient(2px 2px at 67% 12%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1.5px 1.5px at 78% 46%, rgba(254, 240, 138, 0.75), transparent),
+    radial-gradient(2px 2px at 91% 22%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1px 1px at 14% 72%, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(1.5px 1.5px at 44% 64%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 86% 74%, rgba(255, 255, 255, 0.7), transparent);
+  opacity: 0.8;
+  animation: xmasStarPulse 5s ease-in-out infinite alternate;
+}
+
+@keyframes xmasStarPulse {
+  0% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0.95;
+  }
+}
+
+.sectionGrid {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+.festiveEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(252, 165, 165, 0.35);
+  color: #fecaca;
+  font: 700 10px/1.2 "Open Sans", sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.sectionHeading {
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(34px, 4.6vw, 58px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+}
+
+.headingGold {
+  background: linear-gradient(120deg, #fde68a 0%, #f59e0b 48%, #fca5a5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sectionCopy {
+  margin-top: 18px;
+  max-width: 56ch;
+  font-size: clamp(15px, 1.35vw, 17.5px);
+  line-height: 1.72;
+  color: rgba(226, 238, 248, 0.82);
+}
+
+/* Countdown Grid */
+.countdownWrap {
+  margin-top: 28px;
+}
+
+.countdownLabel {
+  font: 700 10px/1.2 "Open Sans", sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #93c5fd;
+  margin-bottom: 12px;
+}
+
+.countdownGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 440px;
+}
+
+.countBox {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 14px 10px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.countNum {
+  font: 700 clamp(24px, 2.8vw, 34px)/1 "Montserrat", sans-serif;
+  color: #fff;
+}
+
+.countUnit {
+  margin-top: 6px;
+  font: 600 10px/1 "Open Sans", sans-serif;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #fde68a;
+}
+
+.holidayStatusBanner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.25), rgba(22, 163, 74, 0.25));
+  border: 1px solid rgba(253, 224, 71, 0.4);
+  color: #fef08a;
+  font: 700 15px/1.3 "Montserrat", sans-serif;
+}
+
+/* Action Buttons */
+.actionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.btnFestiveRed {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(252, 165, 165, 0.35);
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 12px 26px rgba(220, 38, 38, 0.32);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.btnFestiveRed:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(220, 38, 38, 0.45);
+}
+
+.btnFestiveFrost {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: transform 0.22s ease, background 0.22s ease;
+}
+
+.btnFestiveFrost:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* Right Column: Interactive Winter Wonderland Card */
+.sceneCard {
+  position: relative;
+  border-radius: 28px;
+  padding: 28px 24px 22px;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(16px);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+
+.sceneCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.sceneTag {
+  font: 700 10px/1 "Open Sans", sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #bfdbfe;
+}
+
+.cheerBadge {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(250, 204, 21, 0.18);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  color: #fef08a;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.cheerBadge:hover {
+  transform: scale(1.05);
+  background: rgba(250, 204, 21, 0.28);
+}
+
+.illustrationStage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 8px 0 4px;
+}
+
+.sceneSvg {
+  width: 100%;
+  max-width: 410px;
+  height: auto;
+  display: block;
+}
+
+.santaWaveArm {
+  transform-origin: 145px 186px;
+  animation: xmasWave 2.4s ease-in-out infinite;
+}
+
+@keyframes xmasWave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-14deg);
+  }
+}
+
+.treeOrnamentGlow {
+  animation: xmasOrnamentPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes xmasOrnamentPulse {
+  0% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.sceneFooterCaption {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: rgba(226, 238, 248, 0.76);
+}
+
+/* Snowdrift Wave Divider along bottom of Christmas Section */
+.snowdriftBottom {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 62px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ── Responsive Adjustments ── */
+@media (max-width: 980px) {
+  .sectionGrid {
+    grid-template-columns: 1fr;
+  }
+  .hatLogo {
+    top: -11px;
+    left: -8px;
+    width: 28px;
+    height: 25px;
+  }
+}
+
+@media (max-width: 620px) {
+  .countdownGrid {
+    gap: 8px;
+  }
+  .countBox {
+    padding: 11px 6px;
+  }
+  .controlPill {
+    right: 12px;
+    bottom: 12px;
+    padding: 6px 10px;
+  }
+  .santaSleigh {
+    width: 210px;
+    height: 64px;
+  }
+}
+
+/* ── Accessibility: Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .bulbWrap,
+  .bulbGlass,
+  .hatLogo,
+  .hatHero,
+  .starsLayer,
+  .santaWaveArm,
+  .treeOrnamentGlow {
+    animation: none !important;
+  }
+  .santaFlybyWrap {
+    display: none;
+  }
+}

@@ -8,6 +8,9 @@ import MagneticButton from '@/components/MagneticButton';
 import Scene from '@/components/Scene';
 import LoadingScreen from '@/components/LoadingScreen';
 import Projects3DShowcase from '@/components/Projects3DShowcase';
+// === CHRISTMAS SEASON START ===
+import { ChristmasSection, SantaHat } from '@/components/christmas';
+// === CHRISTMAS SEASON END ===
 import { getEvents, getFacultyAdvisor } from '@/lib/firestore';
 import { INITIAL_ADVISOR } from '@/lib/seedData';
 import { EventItem, FacultyAdvisorData } from '@/lib/types';
@@ -142,7 +145,13 @@ export default function HomePage() {
               SABARAGAMUWA UNIVERSITY OF SRI LANKA
             </div>
             <h1>
-              IEEE <span className="accent">CS</span> Chapter
+              <span style={{ position: 'relative', display: 'inline-block' }}>
+                {/* === CHRISTMAS SEASON START === */}
+                <SantaHat variant="hero" />
+                {/* === CHRISTMAS SEASON END === */}
+                IEEE
+              </span>{' '}
+              <span className="accent">CS</span> Chapter
             </h1>
             <p className="lead">
               Science. Technology. Engineering. A modern home for computing students to
@@ -168,6 +177,10 @@ export default function HomePage() {
 
       {/* Interactive Stats Band */}
       <StatsCounter stats={stats} />
+
+      {/* === CHRISTMAS SEASON START === */}
+      <ChristmasSection />
+      {/* === CHRISTMAS SEASON END === */}
 
       {/* Projects Showcase */}
       <section className="section showcase-section">

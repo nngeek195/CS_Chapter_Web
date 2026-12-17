@@ -7,6 +7,9 @@ import Logo from '../images/logo.png';
 import { getResources } from '@/lib/firestore';
 import { countOpenCalls } from '@/lib/volunteers';
 import Icon from '@/components/ui/Icon';
+// === CHRISTMAS SEASON START ===
+import { SantaHat } from '@/components/christmas';
+// === CHRISTMAS SEASON END ===
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -72,11 +75,16 @@ export default function Navbar() {
       <header className={`site-head ${scrolled ? 'scrolled' : ''}`}>
         <div className="container nav-inner">
           <Link href="/" className="brand" aria-label="IEEE CS SUSL Chapter Home">
-            <img
-              src={Logo.src}
-              alt="IEEE Computer Society SUSL Logo"
-              className="brand-logo"
-            />
+            <span style={{ position: 'relative', display: 'inline-flex', alignItems: 'center' }}>
+              {/* === CHRISTMAS SEASON START === */}
+              <SantaHat variant="logo" />
+              {/* === CHRISTMAS SEASON END === */}
+              <img
+                src={Logo.src}
+                alt="IEEE Computer Society SUSL Logo"
+                className="brand-logo"
+              />
+            </span>
           </Link>
 
           <nav className="nav-links">
@@ -113,11 +121,16 @@ export default function Navbar() {
           className="mobile-brand"
           onClick={() => setMobileMenuOpen(false)}
         >
-          <img
-            src="/images/logo.png"
-            alt="IEEE Computer Society SUSL Logo"
-            className="brand-logo"
-          />
+          <span style={{ position: 'relative', display: 'inline-flex', alignItems: 'center' }}>
+            {/* === CHRISTMAS SEASON START === */}
+            <SantaHat variant="logo" />
+            {/* === CHRISTMAS SEASON END === */}
+            <img
+              src="/images/logo.png"
+              alt="IEEE Computer Society SUSL Logo"
+              className="brand-logo"
+            />
+          </span>
           <span className="brand-name">IEEE CS · SUSL</span>
         </Link>
         {navLinks.map((link) => (

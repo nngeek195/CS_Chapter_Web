@@ -4,6 +4,9 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import DeveloperConsoleListener from '@/components/DeveloperConsoleListener';
 import { AuthProvider } from '@/context/AuthContext';
+// === CHRISTMAS SEASON START ===
+import { ChristmasTheme } from '@/components/christmas';
+// === CHRISTMAS SEASON END ===
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://cschaptersusl.org';
 
@@ -153,6 +156,9 @@ export default function RootLayout({
       <body>
         <AuthProvider>
           <DeveloperConsoleListener />
+          {/* === CHRISTMAS SEASON START === */}
+          <ChristmasTheme />
+          {/* === CHRISTMAS SEASON END === */}
           <Navbar />
           <main>{children}</main>
           <Footer />
